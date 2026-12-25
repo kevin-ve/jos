@@ -462,6 +462,26 @@
         <span id="qvBadge" class="hidden absolute bottom-4 left-4 bg-terracotta text-surface px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold shadow-sm"></span>
       </div>
 
+      <!-- Product Preview Details, Color & Size Selection -->
+      <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="space-y-1.5 pr-8">
+            <p id="qvCategory" class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold"></p>
+            <h2 id="qvTitle" class="font-serif text-3xl sm:text-4xl text-forest leading-tight"></h2>
+            <p id="qvPrice" class="text-lg font-bold text-emerald"></p>
+          </div>
+
+          <p id="qvDesc" class="text-sm text-moss leading-relaxed"></p>
+
+          <!-- Color Selector -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="uppercase tracking-[0.14em] text-moss font-medium">Color</span>
+              <span id="qvColorName" class="font-semibold text-forest"></span>
+            </div>
+            <div id="qvColors" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
           <!-- Size Selector + Smart Fit Helper -->
           <div id="qvSizeWrap" class="space-y-2">
             <div class="flex items-center justify-between text-xs">
@@ -1331,32 +1351,65 @@
       state.selectedQvColor = p.colors[0];
       state.qvQty = 1;
 
-      document.getElementById('qvQtyVal').textContent = '1';
-      document.getElementById('qvImage').src = p.image;
-      document.getElementById('qvImage').style.filter = p.colors[0].filter || 'none';
+      const qtyValEl = document.getElementById('qvQtyVal');
+      if (qtyValEl) qtyValEl.textContent = '1';
+
+      const qvImgEl = document.getElementById('qvImage');
+      if (qvImgEl) {
+        qvImgEl.src = p.image;
+        qvImgEl.style.filter = p.colors[0].filter || 'none';
+      }
+
       const badgeEl = document.getElementById('qvBadge');
-      badgeEl.textContent = p.badge || '';
-      badgeEl.classList.toggle('hidden', !p.badge);
-      document.getElementById('qvCategory').textContent = `${p.category} • ${p.subCategory}`;
-      document.getElementById('qvTitle').textContent = p.name;
-      document.getElementById('qvPrice').textContent = fmtRWF(p.price);
-      document.getElementById('qvDesc').textContent = p.desc;
-      document.getElementById('qvColorName').textContent = p.colors[0].name;
-      document.getElementById('qvSizeHint').classList.add('hidden');
+      if (badgeEl) {
+        badgeEl.textContent = p.badge || '';
+        badgeEl.classList.toggle('hidden', !p.badge);
+      }
 
-      document.getElementById('qvColors').innerHTML = p.colors.map((c, idx) => `
-        <button onclick="selectQvColor('${c.name}', '${c.filter || 'none'}', this)" title="${c.name}" class="w-7 h-7 rounded-full border transition-all ${idx === 0 ? 'border-forest ring-2 ring-emerald/40 ring-offset-2' : 'border-sageborder'}" style="background:${c.hex}"></button>
-      `).join('');
+      const catEl = document.getElementById('qvCategory');
+      if (catEl) catEl.textContent = `${p.category} • ${p.subCategory}`;
 
-      document.getElementById('qvSizes').innerHTML = p.sizes.map(s => `
-        <button onclick="selectQvSize('${s}', this)" class="px-4 py-2 rounded-full text-xs border font-semibold ${state.selectedQvSize === s ? 'bg-emerald text-surface border-emerald' : 'border-sageborder bg-bgsoft/40 text-forest hover:border-emerald'} transition-colors">${s}</button>
-      `).join('');
+      const titleEl = document.getElementById('qvTitle');
+      if (titleEl) titleEl.textContent = p.name;
 
-      document.getElementById('qvAddToBagBtn').textContent = state.selectedQvSize
-        ? `Add to Bag — Size ${state.selectedQvSize}`
-        : 'Select Size & Add to Bag';
-      document.getElementById('sizeGuideBox').classList.add('hidden');
-      document.getElementById('quickViewModal').classList.remove('hidden');
+      const priceEl = document.getElementById('qvPrice');
+      if (priceEl) priceEl.textContent = fmtRWF(p.price);
+
+      const descEl = document.getElementById('qvDesc');
+      if (descEl) descEl.textContent = p.desc;
+
+      const colorNameEl = document.getElementById('qvColorName');
+      if (colorNameEl) colorNameEl.textContent = p.colors[0].name;
+
+      const sizeHintEl = document.getElementById('qvSizeHint');
+      if (sizeHintEl) sizeHintEl.classList.add('hidden');
+
+      const colorsWrap = document.getElementById('qvColors');
+      if (colorsWrap) {
+        colorsWrap.innerHTML = p.colors.map((c, idx) => `
+          <button onclick="selectQvColor('${c.name}', '${c.filter || 'none'}', this)" title="${c.name}" class="w-7 h-7 rounded-full border transition-all ${idx === 0 ? 'border-forest ring-2 ring-emerald/40 ring-offset-2' : 'border-sageborder'}" style="background:${c.hex}"></button>
+        `).join('');
+      }
+
+      const sizesWrap = document.getElementById('qvSizes');
+      if (sizesWrap) {
+        sizesWrap.innerHTML = p.sizes.map(s => `
+          <button onclick="selectQvSize('${s}', this)" class="px-4 py-2 rounded-full text-xs border font-semibold ${state.selectedQvSize === s ? 'bg-emerald text-surface border-emerald' : 'border-sageborder bg-bgsoft/40 text-forest hover:border-emerald'} transition-colors">${s}</button>
+        `).join('');
+      }
+
+      const addBtn = document.getElementById('qvAddToBagBtn');
+      if (addBtn) {
+        addBtn.textContent = state.selectedQvSize
+          ? `Add to Bag — Size ${state.selectedQvSize}`
+          : 'Select Size & Add to Bag';
+      }
+
+      const guideBox = document.getElementById('sizeGuideBox');
+      if (guideBox) guideBox.classList.add('hidden');
+
+      const modalEl = document.getElementById('quickViewModal');
+      if (modalEl) modalEl.classList.remove('hidden');
     }
 
     function selectQvColor(name, filterCss, btn) {
