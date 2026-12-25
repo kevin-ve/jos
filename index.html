@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
+<!-- EXPLANATION: HEAD: page settings, title, fonts, colors and styles (not visible) -->
+  <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JOSTORE — Modern Everyday Fashion</title>
@@ -131,6 +132,7 @@
 <body class="editorial-grain antialiased selection:bg-terracotta selection:text-surface">
 
   <!-- ==================== SLIM NON-OBSTRUCTING NAVIGATION ==================== -->
+  <!-- EXPLANATION: HEADER: shop name, wishlist and bag buttons -->
   <header class="sticky top-0 left-0 right-0 z-40 glass-nav h-[62px]">
     <nav class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between">
       <!-- Brand Wordmark -->
@@ -165,6 +167,7 @@
   </header>
 
   <!-- ==================== COMPACT HERO SECTION ==================== -->
+  <!-- EXPLANATION: HERO: the welcome message -->
   <section id="top" class="pt-8 pb-8 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
     <div class="bg-surface/90 border border-sageborder rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
       <div class="space-y-3 max-w-2xl">
@@ -176,7 +179,7 @@
           Modern <span class="italic text-terracotta">classic</span> Everyday Wear.
         </h1>
         <p class="text-sm text-moss max-w-lg leading-relaxed">
-          Tap any piece below to view the full preview, choose your color and size, and fly it straight to your bag.
+          Tap any piece below to view the full preview, choose your color and size, and add it to your bag.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -191,6 +194,7 @@
   </section>
 
   <!-- ==================== TWO-LEVEL CATEGORY, SEARCH & SORT BAR ==================== -->
+  <!-- EXPLANATION: COLLECTION: category buttons, search, sort and product grid -->
   <section id="collection" class="pt-4 pb-24">
     <div class="px-4 sm:px-6 lg:px-10 mb-8">
       <div class="bg-surface border border-sageborder max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-4 space-y-3 shadow-sm">
@@ -246,12 +250,13 @@
   </section>
 
   <!-- ==================== MINIMALIST FOOTER ==================== -->
+  <!-- EXPLANATION: FOOTER: newsletter and shop information -->
   <footer class="border-t border-sageborder bg-surface pt-14 pb-10 px-4 sm:px-6 lg:px-10">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-sageborder">
       <div class="md:col-span-5 space-y-4">
         <span class="font-serif text-3xl tracking-[0.16em] uppercase font-semibold text-forest block">JOSTORE</span>
         <p class="text-sm text-moss max-w-sm leading-relaxed">
-          Modern, creative, sustainable-feeling everyday fashion. Join our dispatch for early access to new drops.
+          Modern everyday fashion from Kigali. Subscribe to hear about new arrivals.
         </p>
         <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2 max-w-sm pt-1">
           <input type="email" id="newsletterEmail" required placeholder="you@domain.com" class="flex-1 bg-bgsoft border border-sageborder rounded-full px-4 py-2.5 text-xs text-forest focus:outline-none focus:border-emerald" />
@@ -275,24 +280,17 @@
         
       </div>
 
-      <div class="md:col-span-3 space-y-2.5 text-xs">
-        <p class="uppercase tracking-[0.16em] text-forest font-semibold mb-3">JOSTORE Palette</p>
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#B7D9BF" title="#B7D9BF"></span>
-          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#E6F2E8" title="#E6F2E8"></span>
-          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#1E4D32" title="#1E4D32"></span>
-          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#C25E3A" title="#C25E3A"></span>
-        
-    </div>
+      </div>
 
     <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-moss uppercase tracking-[0.14em]">
       <!-- Discreet owner trigger: click 5 times rapidly (or press Ctrl+Shift+O / Cmd+Shift+O) -->
       <span id="secretOwnerTrigger" class="cursor-default select-none">&copy; 2026 JOSTORE. All rights reserved.</span>
-      <span>Crafted with botanical calm.</span>
+      <span>Kigali, Rwanda</span>
     </div>
   </footer>
 
   <!-- ==================== HIDDEN OWNER PASSCODE MODAL ==================== -->
+  <!-- EXPLANATION: PASSCODE WINDOW for the owner -->
   <div id="ownerPasscodeModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-forest/55 backdrop-blur-sm">
     <div class="bg-surface border border-sageborder rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl relative fade-in space-y-4">
       <button id="closePasscodeBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-sageborder flex items-center justify-center hover:bg-forest hover:text-surface transition-colors">&times;</button>
@@ -312,6 +310,7 @@
 
   <!-- ==================== OWNER STUDIO DRAWER (ADD & MANAGE CLOTHES) ==================== -->
   <div id="ownerOverlay" class="hidden fixed inset-0 z-50 bg-forest/40 backdrop-blur-sm"></div>
+  <!-- EXPLANATION: OWNER STUDIO: add and delete items -->
   <aside id="ownerDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-surface border-l border-sageborder shadow-2xl translate-x-full drawer-panel flex flex-col">
     <!-- Drawer Header -->
     <div class="p-6 border-b border-sageborder flex items-center justify-between bg-bgsoft/70">
@@ -442,6 +441,7 @@
   </aside>
 
   <!-- ==================== ITEM PREVIEW MODAL (PREVIEW-FIRST FLOW) ==================== -->
+  <!-- EXPLANATION: PREVIEW WINDOW: color, size, quantity -->
   <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest/50 backdrop-blur-sm">
     <div class="bg-surface border border-sageborder rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[92vh] overflow-y-auto relative fade-in">
       <button id="closeQuickViewBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-surface/95 border border-sageborder flex items-center justify-center hover:bg-forest hover:text-surface transition-colors text-lg" aria-label="Close modal">&times;</button>
@@ -528,6 +528,7 @@
 
   <!-- ==================== SLIDE-OUT SHOPPING BAG DRAWER ==================== -->
   <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-forest/40 backdrop-blur-sm"></div>
+  <!-- EXPLANATION: SHOPPING BAG side panel -->
   <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-surface border-l border-sageborder shadow-2xl translate-x-full drawer-panel flex flex-col">
     <div class="p-6 border-b border-sageborder flex items-center justify-between bg-bgsoft/70">
       <div>
@@ -567,6 +568,7 @@
   </aside>
 
   <!-- ==================== 3-STEP DEMO CHECKOUT MODAL (RWANDA LOCALIZED) ==================== -->
+  <!-- EXPLANATION: CHECKOUT: details, payment, confirmation (demo only) -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest/50 backdrop-blur-sm">
     <div class="bg-surface border border-sageborder rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
       <button id="closeCheckoutBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-sageborder flex items-center justify-center hover:bg-forest hover:text-surface transition-colors">&times;</button>
@@ -583,8 +585,8 @@
 
       <div id="checkoutStep1" class="space-y-3.5">
         <p class="text-xs uppercase tracking-[0.14em] text-moss font-medium">Step 1 — Delivery Details (Rwanda)</p>
-        <input id="shipName" type="text" placeholder="Full Name" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="Jean Claude Habimana" />
-        <input id="shipPhone" type="tel" placeholder="Phone (+250 78X XXX XXX)" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="+250 788 123 456" />
+        <input id="shipName" type="text" placeholder="Full Name" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
+        <input id="shipPhone" type="tel" placeholder="Phone (+250 78X XXX XXX)" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
         <div class="grid grid-cols-2 gap-3">
           <select id="shipDistrict" class="w-full bg-bgsoft border border-sageborder rounded-xl px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald">
             <option value="Nyarugenge">Nyarugenge, Kigali</option>
@@ -594,9 +596,9 @@
             <option value="Musanze">Musanze</option>
             <option value="Rubavu">Rubavu</option>
           </select>
-          <input id="shipSector" type="text" placeholder="Sector / Cell" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="Nyamirambo" />
+          <input id="shipSector" type="text" placeholder="Sector / Cell" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
         </div>
-        <input id="shipAddress" type="text" placeholder="Street / Landmark (e.g. KG 7 Ave)" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="KN 4 Ave, Near City Tower" />
+        <input id="shipAddress" type="text" placeholder="Street / Landmark (e.g. KG 7 Ave)" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
         <button id="toStep2Btn" class="w-full bg-emerald text-surface py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors">Continue to Payment</button>
       </div>
 
@@ -621,7 +623,7 @@
             <input type="radio" name="payMethod" value="Card (Demo)" class="accent-emerald" />
             <div>
               <p class="font-semibold text-forest">Debit / Credit Card</p>
-              <p class="text-moss">Visa or Mastercard ending •••• 4242</p>
+              <p class="text-moss">Visa or Mastercard (demo preview)</p>
             </div>
           </label>
           <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-sageborder bg-surface cursor-pointer">
@@ -862,8 +864,8 @@
     }
 
     function saveProducts() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products)); }
-      catch (e) { console.warn(e); }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products)); return true; } // saved
+      catch (e) { console.warn(e); return false; } // not saved (storage full or blocked)
     }
 
     const state = {
@@ -1006,7 +1008,7 @@
           p.name.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
           (p.subCategory && p.subCategory.toLowerCase().includes(q));
-        return matchMain && matchSub && matchSearch;
+        return matchMain && matchSub && matchSearch && (!state.wishOnly || state.wishlist.has(p.id));
       });
 
       if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
@@ -1083,41 +1085,11 @@
       }).join('');
     }
 
-    function selectCardSize(productId, size) {
-      state.selectedSizes[productId] = size;
-      renderProducts();
-    }
-
-    function handleCardAddToBag(productId) {
-      const p = state.products.find(x => x.id === productId);
-      if (!p) return;
-      const isOneSize = p.sizes.length === 1 && p.sizes[0] === 'One Size';
-      const chosenSize = isOneSize ? 'One Size' : state.selectedSizes[productId];
-
-      if (!chosenSize) {
-        const wrap = document.getElementById(`size-wrap-${productId}`);
-        const hint = document.getElementById(`size-hint-${productId}`);
-        if (hint) {
-          hint.textContent = 'Please choose your size first';
-          hint.classList.remove('hidden', 'text-emerald');
-          hint.classList.add('text-terracotta', 'font-semibold');
-        }
-        if (wrap) {
-          wrap.classList.remove('size-shake');
-          void wrap.offsetWidth;
-          wrap.classList.add('size-shake');
-        }
-        showToast('Please select a size first');
-        return;
-      }
-
-      addToCart(p.id, chosenSize, p.colors[0].name, document.getElementById(`img-${p.id}`));
-    }
-
     function resetAllFilters() {
       state.mainCategory = 'All';
       state.subCategory = 'All Types';
       state.search = '';
+      state.wishOnly = false;
       document.getElementById('searchInput').value = '';
       updateFilterButtonStyles();
       renderProducts();
@@ -1204,107 +1176,92 @@
       if (!isAdd) renderInventoryList();
     }
 
-    // ==================== OWNER CUSTOM SIZE BUILDER ====================
-    function renderOwnerSizeChips() {
-      const container = document.getElementById('ownerSizeChips');
-      if (!container) return;
-      if (!state.ownerSizes.length) {
-        container.innerHTML = '<span class="text-[11px] text-terracotta">No sizes added yet — add at least one size below.</span>';
-        return;
-      }
-      container.innerHTML = state.ownerSizes.map((sz, idx) => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald text-surface text-xs font-semibold">
-          <span>${sz}</span>
-          <button type="button" onclick="removeOwnerSize(${idx})" class="hover:text-bgsoft leading-none font-bold" aria-label="Remove ${sz}">&times;</button>
-        </span>
-      `).join('');
+    // ==================== OWNER STUDIO: IMAGES, SIZES, PUBLISH ====================
+    const $ = id => document.getElementById(id); // short name for "find the element with this id"
+    // Make typed text safe to put inside the page
+    const clean = t => t.replace(/[<>"`\\]/g, '').replace(/'/g, '’').trim(); // remove code symbols, use a safe apostrophe
+
+    function showPreview(src) { // show the chosen picture in the form
+      $('imagePreviewImg').src = src; // put the picture in the preview box
+      $('imagePreviewWrap').classList.toggle('hidden', !src); // hide the box when there is no picture
     }
 
-    function addOwnerSizesFromInput() {
-      const input = document.getElementById('customSizeInput');
-      if (!input) return;
-      const parts = input.value.split(',').map(s => s.trim()).filter(Boolean);
-      if (!parts.length) return;
-      parts.forEach(sz => {
-        if (!state.ownerSizes.includes(sz)) state.ownerSizes.push(sz);
-      });
-      input.value = '';
-      renderOwnerSizeChips();
-    }
+    $('presetImages').innerHTML = PRESET_IMAGES.map((url, i) => // make one small button per ready-made picture
+      `<button type="button" data-i="${i}" class="shrink-0"><img src="${url}" alt="Preset ${i + 1}" class="w-12 h-14 rounded-lg object-cover"></button>` // the button holds the picture
+    ).join(''); // join all buttons into one piece of HTML
 
-    function removeOwnerSize(index) {
-      state.ownerSizes.splice(index, 1);
-      renderOwnerSizeChips();
-    }
+    $('presetImages').addEventListener('click', e => { // when a ready-made picture is clicked
+      const btn = e.target.closest('button'); // find which button was clicked
+      if (!btn) return; // stop if the click was between buttons
+      state.uploadedImageDataUrl = PRESET_IMAGES[btn.dataset.i]; // remember that picture
+      $('newItemImageFile').value = ''; // forget any chosen file
+      $('newItemImageUrl').value = ''; // forget any typed link
+      showPreview(state.uploadedImageDataUrl); // show it
+    });
 
-    function loadQuickSizeBatch(csv) {
-      state.ownerSizes = csv.split(',').map(s => s.trim()).filter(Boolean);
-      renderOwnerSizeChips();
-    }
+    $('newItemImageUrl').addEventListener('input', e => { // when a picture link is typed
+      state.uploadedImageDataUrl = ''; // the link replaces an upload or preset
+      $('newItemImageFile').value = ''; // forget any chosen file
+      showPreview(e.target.value); // show the linked picture
+    });
 
-    const addCustomSizeBtn = document.getElementById('addCustomSizeBtn');
-    if (addCustomSizeBtn) addCustomSizeBtn.onclick = addOwnerSizesFromInput;
-    const customSizeInput = document.getElementById('customSizeInput');
-    if (customSizeInput) {
-      customSizeInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          addOwnerSizesFromInput();
-        }
-      });
-    }
-    renderOwnerSizeChips();
+    $('newItemImageFile').addEventListener('change', e => { // when a file is chosen
+      const file = e.target.files[0]; // take the first file
+      if (!file) return; // stop if nothing was chosen
+      const img = new Image(); // an empty picture in memory
+      const tempUrl = URL.createObjectURL(file); // a temporary address for the file
+      img.onload = () => { // runs when the picture has loaded
+        const scale = Math.min(1, 700 / Math.max(img.width, img.height)); // shrink large photos to 700 pixels
+        const canvas = document.createElement('canvas'); // a drawing surface
+        canvas.width = img.width * scale; // new width
+        canvas.height = img.height * scale; // new height
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); // draw the smaller copy
+        state.uploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.75); // turn it into compressed text to save
+        $('newItemImageUrl').value = ''; // the file replaces any link
+        showPreview(state.uploadedImageDataUrl); // show it
+        URL.revokeObjectURL(tempUrl); // free the temporary address
+      };
+      img.onerror = () => showToast('That file is not a readable image'); // tell the owner if it fails
+      img.src = tempUrl; // start loading
+    });
 
-    // Submit New Item (uses owner-created sizes)
-    document.getElementById('addProductForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (document.getElementById('customSizeInput').value.trim()) {
-        addOwnerSizesFromInput();
-      }
-      if (!state.ownerSizes.length) {
-        showToast('Please add at least one available size first');
-        return;
-      }
+    $('newItemSizePreset').addEventListener('change', e => // when the size set changes
+      $('newItemCustomSizes').classList.toggle('hidden', e.target.value !== 'custom')); // show the typing box only for "custom"
 
-      const name = document.getElementById('newItemName').value.trim();
-      const category = document.getElementById('newItemCat').value;
-      const subCategory = document.getElementById('newItemSubCat').value;
-      const price = parseFloat(document.getElementById('newItemPrice').value);
-      const badge = document.getElementById('newItemBadge').value;
-      const colorName = document.getElementById('newItemColorName').value.trim() || 'Natural';
-      const colorHex = document.getElementById('newItemColorHex').value;
-      const desc = document.getElementById('newItemDesc').value.trim() || 'Freshly added piece from the JOSTORE studio.';
-      const sizes = [...state.ownerSizes];
+    $('addProductForm').addEventListener('submit', e => { // when Publish is pressed
+      e.preventDefault(); // do not reload the page
+      const preset = $('newItemSizePreset').value; // which size set was picked
+      const sizeText = preset === 'custom' ? $('newItemCustomSizes').value : preset; // typed sizes or preset sizes
+      const sizes = [...new Set(sizeText.split(',').map(clean).filter(Boolean))]; // split by commas, no blanks or repeats
+      const name = clean($('newItemName').value); // the item name
+      if (!name || !sizes.length) return showToast('Add a name and at least one size'); // stop if something is missing
 
-      const image = state.uploadedImageDataUrl || document.getElementById('newItemImageUrl').value.trim() || PRESET_IMAGES[0];
-
-      const newProduct = {
-        id: 'jo-' + Date.now(),
-        name,
-        category,
-        subCategory,
-        badge,
-        price,
-        image,
-        desc,
-        colors: [{ name: colorName, hex: colorHex, filter: 'none' }],
-        sizes
+      const product = { // build the new item
+        id: 'jo-' + Date.now(), // unique id made from the time
+        name, sizes, // name and sizes from above
+        category: $('newItemCat').value, // Men, Women, Kids or Unisex
+        subCategory: $('newItemSubCat').value, // type of clothing
+        price: Number($('newItemPrice').value), // price as a number
+        badge: $('newItemBadge').value, // New, Limited, Bestseller or none
+        image: state.uploadedImageDataUrl || $('newItemImageUrl').value.trim().replace(/"/g, '%22') || PRESET_IMAGES[0], // chosen picture
+        desc: clean($('newItemDesc').value) || 'Freshly added piece from JOSTORE.', // description or a default
+        colors: [{ name: clean($('newItemColorName').value) || 'Natural', hex: $('newItemColorHex').value, filter: 'none' }] // one color
       };
 
-      state.products.unshift(newProduct);
-      saveProducts();
-      resetAllFilters();
-      renderProducts(newProduct.id);
-      renderInventoryList();
-
-      e.target.reset();
-      state.ownerSizes = ['S', 'M', 'L', 'XL'];
-      renderOwnerSizeChips();
-      state.uploadedImageDataUrl = '';
-      document.getElementById('imagePreviewWrap').classList.add('hidden');
-      closeOwnerStudio();
-      showToast(`"${name}" published to JOSTORE (${fmtRWF(price)})!`);
-      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+      state.products.unshift(product); // put it first in the list
+      if (!saveProducts()) { // try to save; if the browser is full
+        state.products.shift(); // take the item out again
+        return showToast('Not saved: browser storage is full. Delete items or use an image link.'); // explain why
+      }
+      e.target.reset(); // empty the form
+      state.uploadedImageDataUrl = ''; // forget the picture
+      showPreview(''); // hide the preview
+      $('newItemCustomSizes').classList.add('hidden'); // hide the custom size box
+      closeOwnerStudio(); // close the panel
+      resetAllFilters(); // show all items
+      renderProducts(product.id); // highlight the new one
+      showToast(`${name} published`); // confirm
+      $('collection').scrollIntoView({ behavior: 'smooth' }); // scroll to the products
     });
 
     function renderInventoryList() {
@@ -1323,6 +1280,7 @@
     }
 
     function deleteProduct(id) {
+      if (!confirm('Delete this item?')) return; // ask before deleting
       state.products = state.products.filter(p => p.id !== id);
       saveProducts();
       renderProducts();
@@ -1619,7 +1577,12 @@
 
     document.getElementById('proceedCheckoutBtn').onclick = () => { closeCart(); showStep('checkoutStep1'); document.getElementById('checkoutModal').classList.remove('hidden'); };
     document.getElementById('closeCheckoutBtn').onclick = () => document.getElementById('checkoutModal').classList.add('hidden');
-    document.getElementById('toStep2Btn').onclick = () => showStep('checkoutStep2');
+    document.getElementById('toStep2Btn').onclick = () => {
+      const name = document.getElementById('shipName').value.trim(); // customer name
+      const phone = document.getElementById('shipPhone').value.replace(/\s/g, ''); // phone without spaces
+      if (!name || !/^(\+?250|0)7\d{8}$/.test(phone)) return showToast('Enter your name and a valid Rwanda phone number');
+      showStep('checkoutStep2');
+    };
     document.getElementById('backToStep1Btn').onclick = () => showStep('checkoutStep1');
     document.getElementById('placeOrderBtn').onclick = () => {
       const { total } = calcTotals();
@@ -1642,6 +1605,19 @@
       msg.textContent = `Welcome to JOSTORE! Updates will arrive at ${document.getElementById('newsletterEmail').value}.`;
       msg.classList.remove('hidden');
       e.target.reset();
+    });
+
+    // Heart button in the top bar: show only saved items
+    document.getElementById('wishlistNavBtn').onclick = () => {
+      state.wishOnly = !state.wishOnly; // switch on or off
+      renderProducts(); // redraw
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' }); // go to the items
+    };
+    // Escape key closes every window and side panel
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return; // ignore other keys
+      ['quickViewModal', 'checkoutModal', 'ownerPasscodeModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      closeCart(); closeOwnerStudio();
     });
 
     // Initialize
