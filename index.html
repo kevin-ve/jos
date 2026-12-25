@@ -142,7 +142,8 @@
       <!-- Center Navigation Links -->
       <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-moss font-medium">
         <a href="#collection" class="hover:text-forest transition-colors">Collection</a>
-       </div>
+      
+      </div>
 
       <!-- Right Action Buttons (Owner Studio intentionally hidden from customers) -->
       <div class="flex items-center gap-2 sm:gap-2.5">
@@ -169,13 +170,13 @@
       <div class="space-y-3 max-w-2xl">
         <div class="inline-flex items-center gap-2 border border-sageborder bg-bgsoft/70 rounded-full px-3.5 py-1 text-[10px] uppercase tracking-[0.18em] text-forest font-semibold">
           <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-          <span>JOSTORE &bull; kigali &bull; Rwanda</span>
+          <span>JOSTORE &bull; Rwanda  &bull; Kigali</span>
         </div>
         <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[0.98] font-normal text-forest">
           Modern <span class="italic text-terracotta">classic</span> Everyday Wear.
         </h1>
         <p class="text-sm text-moss max-w-lg leading-relaxed">
-          Tap any piece below to view the full preview, choose your color and size, and fly it straight to your bag,then place an order.
+          Tap any piece below to view the full preview, choose your color and size, and fly it straight to your bag.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -243,6 +244,7 @@
       <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </div>
   </section>
+
   <!-- ==================== MINIMALIST FOOTER ==================== -->
   <footer class="border-t border-sageborder bg-surface pt-14 pb-10 px-4 sm:px-6 lg:px-10">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-sageborder">
@@ -263,14 +265,14 @@
         <a href="#collection" class="block text-moss hover:text-forest">All Pieces</a>
         <a href="#collection" class="block text-moss hover:text-forest">Outerwear</a>
         <a href="#collection" class="block text-moss hover:text-forest">Tops &amp; Dresses</a>
-       
+    
       </div>
 
       <div class="md:col-span-2 space-y-2.5 text-xs">
         <p class="uppercase tracking-[0.16em] text-forest font-semibold mb-3">Customer Care</p>
         <span class="block text-moss">Kigali Same-Day Delivery</span>
         <span class="block text-moss">Free over 150,000 RWF</span>
-       
+        
       </div>
 
       <div class="md:col-span-3 space-y-2.5 text-xs">
@@ -280,13 +282,13 @@
           <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#E6F2E8" title="#E6F2E8"></span>
           <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#1E4D32" title="#1E4D32"></span>
           <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#C25E3A" title="#C25E3A"></span>
-
+        
     </div>
 
     <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-moss uppercase tracking-[0.14em]">
       <!-- Discreet owner trigger: click 5 times rapidly (or press Ctrl+Shift+O / Cmd+Shift+O) -->
       <span id="secretOwnerTrigger" class="cursor-default select-none">&copy; 2026 JOSTORE. All rights reserved.</span>
-      <span>Crafted with classic calm.</span>
+      <span>Crafted with botanical calm.</span>
     </div>
   </footer>
 
@@ -300,7 +302,7 @@
         <p class="text-xs text-moss mt-1">Enter your passcode to open the inventory studio.</p>
       </div>
       <form id="ownerPasscodeForm" class="space-y-3">
-        <!-- passcode: u are a dog-->
+      
         <input id="ownerPasscodeInput" type="password" placeholder="Enter passcode" required class="w-full bg-bgsoft/60 border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
         <p id="passcodeError" class="hidden text-xs text-terracotta font-medium">Incorrect passcode. Please try again.</p>
         <button type="submit" class="w-full bg-emerald text-surface py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors">Unlock Studio</button>
@@ -605,7 +607,7 @@
             <input type="radio" name="payMethod" value="MTN MoMo (Demo)" checked class="accent-emerald" />
             <div>
               <p class="font-semibold text-forest">MTN Mobile Money (MoMo)</p>
-              <p class="text-moss">Pay instantly with *182# prompt (demo preview)</p>
+              <p class="text-moss">Pay instantly with *182# prompt </p>
             </div>
           </label>
           <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-sageborder bg-surface cursor-pointer">
@@ -1431,6 +1433,32 @@
       document.getElementById('sizeGuideBox').classList.toggle('hidden');
       document.getElementById('fitAssistantBox').classList.add('hidden');
     };
+
+    const qvAddToBagBtn = document.getElementById('qvAddToBagBtn');
+    if (qvAddToBagBtn) {
+      qvAddToBagBtn.onclick = () => {
+        const p = state.activeQuickView;
+        if (!p) return;
+
+        if (!state.selectedQvSize) {
+          const hint = document.getElementById('qvSizeHint');
+          const sizesWrap = document.getElementById('qvSizes');
+          if (hint) hint.classList.remove('hidden');
+          if (sizesWrap) {
+            sizesWrap.classList.remove('size-shake');
+            void sizesWrap.offsetWidth;
+            sizesWrap.classList.add('size-shake');
+          }
+          showToast('Please select a size first');
+          return;
+        }
+
+        const colorName = state.selectedQvColor?.name || p.colors?.[0]?.name || 'Default';
+        const qvImg = document.getElementById('qvImage');
+        addToCart(p.id, state.selectedQvSize, colorName, qvImg, false, state.qvQty);
+        document.getElementById('quickViewModal').classList.add('hidden');
+      };
+    }
 
     function computeFitSuggestion() {
       const p = state.activeQuickView;
