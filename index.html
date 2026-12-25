@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOSTORE — Modern Everyday Fashion</title>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Modern Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgsoft: '#B7D9BF',
+            surface: '#E6F2E8',
+            surfalt: '#A8CFAF',
+            sageborder: '#98C2A1',
+            forest: '#102418',
+            moss: '#365240',
+            terracotta: '#C25E3A',
+            emerald: '#1E4D32',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Richer light green botanical styling */
+    body {
+      background-color: #B7D9BF;
+      color: #102418;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(230, 242, 232, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #98C2A1;
+    }
+
+    /* Subtle editorial dot grain */
+    .editorial-grain {
+      background-image: radial-gradient(rgba(16, 36, 24, 0.05) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Product card hover reveal */
+    .product-card .quick-sizes {
+      transform: translateY(12px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .quick-sizes {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .product-card .card-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .card-img {
+      transform: scale(1.045);
+    }
+
+    /* Smooth drawer & entrance animations */
+    .drawer-panel {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-in {
+      animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bag bounce animation when flying item arrives */
+    @keyframes bagBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.22) rotate(-6deg); }
+      60% { transform: scale(0.95) rotate(4deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    .bag-bounce {
+      animation: bagBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Gentle shake when user tries to add without picking a size */
+    @keyframes sizeShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .size-shake {
+      animation: sizeShake 0.4s ease-in-out;
+    }
+
+    /* Flying clone element */
+    .flying-item {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 18px 40px rgba(24, 45, 32, 0.28);
+      border: 2px solid #F6FAF7;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bag-bounce, .fade-in { animation: none; }
+    }
+  </style>
+</head>
+<body class="editorial-grain antialiased selection:bg-terracotta selection:text-surface">
+
+  <!-- ==================== SLIM NON-OBSTRUCTING NAVIGATION ==================== -->
+  <header class="sticky top-0 left-0 right-0 z-40 glass-nav h-[62px]">
+    <nav class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-2 group">
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.16em] font-semibold uppercase text-forest">JOSTORE</span>
+        <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-terracotta transition-transform group-hover:scale-150"></span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-moss font-medium">
+        <a href="#collection" class="hover:text-forest transition-colors">Collection</a>
+        <a href="#lookbook" class="hover:text-forest transition-colors">Build a Look</a>
+        <a href="#manifesto" class="hover:text-forest transition-colors">Philosophy</a>
+      </div>
+
+      <!-- Right Action Buttons (Owner Studio intentionally hidden from customers) -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Wishlist Button -->
+        <button id="wishlistNavBtn" class="relative p-2 rounded-full hover:bg-forest/10 transition-colors text-forest" aria-label="Wishlist">
+          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+          </svg>
+          <span id="wishlistBadge" class="hidden absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-terracotta text-surface text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Shopping Bag Trigger (Fly-to-Bag target) -->
+        <button id="openCartBtn" class="flex items-center gap-2 bg-emerald text-surface rounded-full px-4 py-2 text-xs uppercase tracking-[0.14em] font-medium hover:bg-forest transition-colors shadow-sm">
+          <span>Bag</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-surface text-forest text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== COMPACT HERO SECTION ==================== -->
+  <section id="top" class="pt-8 pb-8 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+    <div class="bg-surface/90 border border-sageborder rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="inline-flex items-center gap-2 border border-sageborder bg-bgsoft/70 rounded-full px-3.5 py-1 text-[10px] uppercase tracking-[0.18em] text-forest font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+          <span>JOSTORE &bull; Season 2026 &bull; Kigali</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[0.98] font-normal text-forest">
+          Modern <span class="italic text-terracotta">Botanical</span> Everyday Wear.
+        </h1>
+        <p class="text-sm text-moss max-w-lg leading-relaxed">
+          Tap any piece below to view the full preview, choose your color and size, and fly it straight to your bag.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="#collection" class="inline-flex items-center gap-2 bg-emerald text-surface px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors shadow-sm">
+          <span>Explore Collection</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+          </svg>
+        </a>
+        <a href="#lookbook" class="inline-flex items-center gap-2 border border-sageborder bg-bgsoft/60 text-forest px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:border-emerald transition-colors">
+          <span>Build a Look</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TWO-LEVEL CATEGORY, SEARCH & SORT BAR ==================== -->
+  <section id="collection" class="pt-4 pb-24">
+    <div class="px-4 sm:px-6 lg:px-10 mb-8">
+      <div class="bg-surface border border-sageborder max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-4 space-y-3 shadow-sm">
+        <!-- Row 1: Primary Category Tabs + Search/Sort -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div id="primaryCategoryFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+            <button data-main-cat="All" class="main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] bg-emerald text-surface font-semibold transition-all whitespace-nowrap">All</button>
+            <button data-main-cat="Men" class="main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-moss hover:text-forest hover:bg-bgsoft transition-all whitespace-nowrap">Men</button>
+            <button data-main-cat="Women" class="main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-moss hover:text-forest hover:bg-bgsoft transition-all whitespace-nowrap">Women</button>
+            <button data-main-cat="Kids" class="main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-moss hover:text-forest hover:bg-bgsoft transition-all whitespace-nowrap">Kids</button>
+            <button data-main-cat="Unisex" class="main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-moss hover:text-forest hover:bg-bgsoft transition-all whitespace-nowrap">Unisex</button>
+          </div>
+
+          <!-- Search & Sort -->
+          <div class="flex items-center gap-2.5">
+            <div class="relative flex-1 lg:w-56">
+              <svg class="w-3.5 h-3.5 text-moss absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+              </svg>
+              <input id="searchInput" type="text" placeholder="Search shirts, shoes, kids..." class="w-full bg-bgsoft/50 border border-sageborder rounded-full pl-8 pr-3 py-1.5 text-xs text-forest placeholder:text-moss focus:outline-none focus:border-emerald" />
+            </div>
+
+            <select id="sortSelect" aria-label="Sort products" class="bg-bgsoft/50 border border-sageborder rounded-full px-3 py-1.5 text-xs text-forest focus:outline-none focus:border-emerald cursor-pointer">
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low → High</option>
+              <option value="high">Price: High → Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Sub-Category Filter Pills -->
+        <div class="pt-2.5 border-t border-sageborder/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="subCategoryFilters">
+          <span class="text-[10px] uppercase tracking-[0.14em] text-moss pr-2 shrink-0 font-semibold">Type:</span>
+          <button data-sub-cat="All Types" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium bg-forest text-surface transition-all whitespace-nowrap">All Types</button>
+          <button data-sub-cat="Shirts & Tops" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap">Shirts &amp; Tops</button>
+          <button data-sub-cat="Pants & Trousers" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap">Pants &amp; Trousers</button>
+          <button data-sub-cat="Dresses & Sets" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap">Dresses &amp; Sets</button>
+          <button data-sub-cat="Outerwear" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap">Outerwear</button>
+          <button data-sub-cat="Shoes" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap">Shoes</button>
+          <button data-sub-cat="Accessories" class="sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap">Accessories</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-8 flex items-end justify-between">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-medium mb-1">Curated Archive &bull; RWF</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-forest">The Collection</h2>
+      </div>
+      <p id="productCount" class="text-xs uppercase tracking-[0.14em] text-moss font-medium">0 Pieces</p>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Dynamically populated by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE LOOKBOOK / MIX & MATCH ==================== -->
+  <section id="lookbook" class="py-20 sm:py-24 bg-surface/80 border-y border-sageborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-emerald font-medium mb-1">Interactive Studio</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-forest">Mix &amp; Match <span class="italic text-terracotta">Lookbook</span></h2>
+        </div>
+        <p class="text-sm text-moss max-w-md">
+          Pair a top, bottom, and outerwear or accessory to build your signature outfit and fly the entire look straight to your bag.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-7">
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-moss font-medium mb-3">01 / Tops &amp; Knitwear</p>
+            <div id="lookTops" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-moss font-medium mb-3">02 / Bottoms &amp; Dresses</p>
+            <div id="lookBottoms" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-moss font-medium mb-3">03 / Outerwear &amp; Accessories</p>
+            <div id="lookExtras" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div id="lookbookSummaryCard" class="bg-bgsoft border border-sageborder rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">Your Curated Look</span>
+              <span class="text-xs text-moss">3 Pieces</span>
+            </div>
+            <div id="selectedLookSummary" class="space-y-4 mb-6"></div>
+            <div class="border-t border-sageborder pt-4 mb-6 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-[0.14em] text-moss">Combined Price</span>
+              <span id="lookTotalPrice" class="font-serif text-3xl text-forest font-semibold">0 RWF</span>
+            </div>
+            <button id="addFullLookBtn" class="w-full bg-emerald text-surface py-4 rounded-full text-xs uppercase tracking-[0.16em] font-medium hover:bg-forest transition-colors duration-300 flex items-center justify-center gap-2 shadow-sm">
+              <span>Add Look to Bag</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PHILOSOPHY MANIFESTO ==================== -->
+  <section id="manifesto" class="py-20 px-4 sm:px-6 lg:px-10 max-w-4xl mx-auto text-center">
+    <p class="text-[11px] uppercase tracking-[0.22em] text-moss mb-4">JOSTORE Philosophy</p>
+    <blockquote class="font-serif text-2xl sm:text-4xl lg:text-5xl italic leading-tight text-forest">
+      &ldquo;Elevated everyday garments inspired by botanical calm—designed to be worn often, layered freely, and kept for years.&rdquo;
+    </blockquote>
+    <p class="mt-5 text-xs uppercase tracking-[0.18em] text-terracotta font-medium">&mdash; JOSTORE Studio</p>
+  </section>
+
+  <!-- ==================== MINIMALIST FOOTER ==================== -->
+  <footer class="border-t border-sageborder bg-surface pt-14 pb-10 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-sageborder">
+      <div class="md:col-span-5 space-y-4">
+        <span class="font-serif text-3xl tracking-[0.16em] uppercase font-semibold text-forest block">JOSTORE</span>
+        <p class="text-sm text-moss max-w-sm leading-relaxed">
+          Modern, creative, sustainable-feeling everyday fashion. Join our dispatch for early access to new drops.
+        </p>
+        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2 max-w-sm pt-1">
+          <input type="email" id="newsletterEmail" required placeholder="you@domain.com" class="flex-1 bg-bgsoft border border-sageborder rounded-full px-4 py-2.5 text-xs text-forest focus:outline-none focus:border-emerald" />
+          <button type="submit" class="bg-emerald text-surface px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium hover:bg-forest transition-colors">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="hidden text-xs text-terracotta font-medium"></p>
+      </div>
+
+      <div class="md:col-span-2 space-y-2.5 text-xs">
+        <p class="uppercase tracking-[0.16em] text-forest font-semibold mb-3">Shop</p>
+        <a href="#collection" class="block text-moss hover:text-forest">All Pieces</a>
+        <a href="#collection" class="block text-moss hover:text-forest">Outerwear</a>
+        <a href="#collection" class="block text-moss hover:text-forest">Tops &amp; Dresses</a>
+        <a href="#lookbook" class="block text-moss hover:text-forest">Lookbook Studio</a>
+      </div>
+
+      <div class="md:col-span-2 space-y-2.5 text-xs">
+        <p class="uppercase tracking-[0.16em] text-forest font-semibold mb-3">Customer Care</p>
+        <span class="block text-moss">Kigali Same-Day Delivery</span>
+        <span class="block text-moss">Free over 150,000 RWF</span>
+        <span class="block text-moss">Easy 7-Day Exchanges</span>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5 text-xs">
+        <p class="uppercase tracking-[0.16em] text-forest font-semibold mb-3">JOSTORE Palette</p>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#B7D9BF" title="#B7D9BF"></span>
+          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#E6F2E8" title="#E6F2E8"></span>
+          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#1E4D32" title="#1E4D32"></span>
+          <span class="w-6 h-6 rounded-lg border border-sageborder" style="background:#C25E3A" title="#C25E3A"></span>
+        </div>
+        <p class="text-moss pt-1">Demo storefront experience — no real charges are processed.</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-moss uppercase tracking-[0.14em]">
+      <!-- Discreet owner trigger: click 5 times rapidly (or press Ctrl+Shift+O / Cmd+Shift+O) -->
+      <span id="secretOwnerTrigger" class="cursor-default select-none">&copy; 2026 JOSTORE. All rights reserved.</span>
+      <span>Crafted with botanical calm.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== HIDDEN OWNER PASSCODE MODAL ==================== -->
+  <div id="ownerPasscodeModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-forest/55 backdrop-blur-sm">
+    <div class="bg-surface border border-sageborder rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl relative fade-in space-y-4">
+      <button id="closePasscodeBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-sageborder flex items-center justify-center hover:bg-forest hover:text-surface transition-colors">&times;</button>
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Restricted Access</p>
+        <h3 class="font-serif text-2xl text-forest">Owner Verification</h3>
+        <p class="text-xs text-moss mt-1">Enter your passcode to open the inventory studio.</p>
+      </div>
+      <form id="ownerPasscodeForm" class="space-y-3">
+        <!-- Default demo passcode: jostore2026 -->
+        <input id="ownerPasscodeInput" type="password" placeholder="Enter passcode" required class="w-full bg-bgsoft/60 border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
+        <p id="passcodeError" class="hidden text-xs text-terracotta font-medium">Incorrect passcode. Please try again.</p>
+        <button type="submit" class="w-full bg-emerald text-surface py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors">Unlock Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OWNER STUDIO DRAWER (ADD & MANAGE CLOTHES) ==================== -->
+  <div id="ownerOverlay" class="hidden fixed inset-0 z-50 bg-forest/40 backdrop-blur-sm"></div>
+  <aside id="ownerDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-surface border-l border-sageborder shadow-2xl translate-x-full drawer-panel flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-sageborder flex items-center justify-between bg-bgsoft/70">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Shop Administration</p>
+        <h3 class="font-serif text-2xl sm:text-3xl text-forest">JOSTORE Owner Studio</h3>
+      </div>
+      <button id="closeOwnerBtn" class="w-9 h-9 rounded-full border border-sageborder bg-surface flex items-center justify-center hover:bg-forest hover:text-surface transition-colors text-lg" aria-label="Close Owner Studio">&times;</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="px-6 pt-4 pb-2 flex gap-2 border-b border-sageborder bg-surface">
+      <button id="tabAddBtn" onclick="switchOwnerTab('add')" class="px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium bg-emerald text-surface transition-all">Add New Item</button>
+      <button id="tabManageBtn" onclick="switchOwnerTab('manage')" class="px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium text-moss hover:bg-bgsoft transition-all">Manage Inventory (<span id="invCount">0</span>)</button>
+    </div>
+
+    <!-- Tab 1: Add New Item Form -->
+    <div id="ownerAddPanel" class="flex-1 overflow-y-auto p-6">
+      <form id="addProductForm" class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Item Name *</label>
+          <input id="newItemName" type="text" required placeholder="e.g. Fern Linen Overshirt" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Main Category *</label>
+            <select id="newItemCat" class="w-full bg-bgsoft border border-sageborder rounded-xl px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald">
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Kids">Kids</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Sub-Category *</label>
+            <select id="newItemSubCat" class="w-full bg-bgsoft border border-sageborder rounded-xl px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald">
+              <option value="Shirts & Tops">Shirts &amp; Tops</option>
+              <option value="Pants & Trousers">Pants &amp; Trousers</option>
+              <option value="Dresses & Sets">Dresses &amp; Sets</option>
+              <option value="Outerwear">Outerwear</option>
+              <option value="Shoes">Shoes</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Price (RWF) *</label>
+            <input id="newItemPrice" type="number" min="500" step="500" required placeholder="45000" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Badge</label>
+            <select id="newItemBadge" class="w-full bg-bgsoft border border-sageborder rounded-xl px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald">
+              <option value="New">New</option>
+              <option value="">None</option>
+              <option value="Limited">Limited</option>
+              <option value="Bestseller">Bestseller</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Size Set Preset -->
+        <div class="space-y-2">
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium">Size Set Preset</label>
+          <select id="newItemSizePreset" class="w-full bg-bgsoft border border-sageborder rounded-xl px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald">
+            <option value="XS,S,M,L,XL,XXL">Adult Clothing (XS, S, M, L, XL, XXL)</option>
+            <option value="4Y,6Y,8Y,10Y,12Y,14Y">Kids Clothing (4Y, 6Y, 8Y, 10Y, 12Y, 14Y)</option>
+            <option value="38,39,40,41,42,43,44">Adult Shoes (38 – 44)</option>
+            <option value="28,30,32,34,36">Kids Shoes (28 – 36)</option>
+            <option value="One Size">Accessories (One Size)</option>
+            <option value="custom">Custom Sizes (type below)</option>
+          </select>
+          <input id="newItemCustomSizes" type="text" placeholder="e.g. S, M, L, XL or 40, 41, 42" class="hidden w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2 text-xs text-forest focus:outline-none focus:border-emerald" />
+        </div>
+
+        <!-- Color Name & Hex -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Color Name</label>
+            <input id="newItemColorName" type="text" value="Sage Green" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2 text-sm text-forest focus:outline-none focus:border-emerald" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Swatch</label>
+            <input id="newItemColorHex" type="color" value="#6B8E78" class="w-full h-[38px] bg-bgsoft border border-sageborder rounded-xl p-1 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Image Source: URL, Preset, or Local Upload -->
+        <div class="space-y-2.5 p-4 rounded-2xl bg-bgsoft/80 border border-sageborder">
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-forest font-semibold">Product Image</label>
+          <input id="newItemImageUrl" type="url" placeholder="Paste image URL (https://...)" class="w-full bg-surface border border-sageborder rounded-xl px-3.5 py-2 text-xs text-forest focus:outline-none focus:border-emerald" />
+
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.12em] text-moss mb-1.5">Or upload from your device:</p>
+            <input id="newItemImageFile" type="file" accept="image/*" class="w-full text-xs text-moss file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-emerald file:text-surface hover:file:bg-forest cursor-pointer" />
+          </div>
+
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.12em] text-moss mb-1.5">Or pick a curated preset:</p>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="presetImages">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div id="imagePreviewWrap" class="hidden pt-2 flex items-center gap-3">
+            <img id="imagePreviewImg" src="" alt="Preview" class="w-14 h-16 rounded-xl object-cover border border-sageborder" />
+            <span class="text-xs text-emerald font-medium">Image ready!</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-moss font-medium mb-1">Short Description</label>
+          <textarea id="newItemDesc" rows="2" placeholder="Describe the fit, fabric, and feel..." class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2 text-sm text-forest focus:outline-none focus:border-emerald"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald text-surface py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors shadow-sm">
+          Publish to JOSTORE Catalog
+        </button>
+  <!-- ==================== ITEM PREVIEW MODAL (PREVIEW-FIRST FLOW) ==================== -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest/50 backdrop-blur-sm">
+    <div class="bg-surface border border-sageborder rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[92vh] overflow-y-auto relative fade-in">
+      <button id="closeQuickViewBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-surface/95 border border-sageborder flex items-center justify-center hover:bg-forest hover:text-surface transition-colors text-lg" aria-label="Close modal">&times;</button>
+
+      <div class="relative bg-surfalt/40 min-h-[320px] md:min-h-[480px]">
+        <img id="qvImage" src="" alt="" class="w-full h-full object-cover transition-all duration-300" />
+        <span id="qvBadge" class="hidden absolute bottom-4 left-4 bg-terracotta text-surface px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold shadow-sm"></span>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div class="space-y-4">
+          <div>
+            <p id="qvCategory" class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold"></p>
+            <h3 id="qvTitle" class="font-serif text-3xl text-forest mt-1"></h3>
+            <p id="qvPrice" class="text-xl font-bold text-emerald mt-1"></p>
+          </div>
+          <p id="qvDesc" class="text-sm text-moss leading-relaxed"></p>
+          <p class="text-[11px] text-moss bg-bgsoft/60 border border-sageborder rounded-xl px-3 py-2">
+            Care: Gentle cold wash &bull; Line dry in shade &bull; Ethically finished for JOSTORE.
+          </p>
+
+          <!-- Color Selection -->
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-moss mb-2 font-semibold">Color: <span id="qvColorName" class="text-forest"></span></p>
+            <div id="qvColors" class="flex items-center gap-2.5"></div>
+          </div>
+
+          <!-- Size Selection -->
+          <div id="qvSizeWrap">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-moss font-semibold">Select Size <span id="qvSizeHint" class="text-terracotta normal-case tracking-normal ml-1 hidden">(Required)</span></p>
+              <button id="toggleSizeGuideBtn" type="button" class="text-[11px] underline text-forest hover:text-terracotta font-medium">Size Guide</button>
+            </div>
+            <div id="qvSizes" class="flex flex-wrap gap-2"></div>
+            <div id="sizeGuideBox" class="hidden mt-3 p-3 rounded-xl bg-bgsoft/70 border border-sageborder text-[11px] text-moss space-y-1">
+              <div class="flex justify-between font-semibold text-forest"><span>Adult</span><span>Chest (cm)</span><span>Waist (cm)</span></div>
+              <div class="flex justify-between"><span>XS – S</span><span>84 – 93</span><span>66 – 75</span></div>
+              <div class="flex justify-between"><span>M – L</span><span>94 – 106</span><span>76 – 88</span></div>
+              <div class="flex justify-between"><span>XL – XXL</span><span>107 – 120</span><span>89 – 102</span></div>
+              <div class="flex justify-between font-semibold text-forest pt-1.5 border-t border-sageborder/70"><span>Shoes (EU)</span><span>38 – 41</span><span>42 – 44</span></div>
+              <div class="flex justify-between"><span>Foot Length</span><span>24 – 26 cm</span><span>26.5 – 28 cm</span></div>
+              <div class="flex justify-between font-semibold text-forest pt-1.5 border-t border-sageborder/70"><span>Kids</span><span>4Y – 8Y</span><span>10Y – 14Y</span></div>
+              <div class="flex justify-between"><span>Height</span><span>104 – 128 cm</span><span>138 – 164 cm</span></div>
+            </div>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-moss font-semibold">Quantity</span>
+            <div class="inline-flex items-center border border-sageborder bg-bgsoft/60 rounded-full px-3 py-1 gap-4 text-sm font-semibold text-forest">
+              <button type="button" id="qvQtyMinus" class="hover:text-terracotta px-1">−</button>
+              <span id="qvQtyVal">1</span>
+              <button type="button" id="qvQtyPlus" class="hover:text-terracotta px-1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="qvAddToBagBtn" class="w-full bg-emerald text-surface py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors shadow-sm">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT SHOPPING BAG DRAWER ==================== -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-forest/40 backdrop-blur-sm"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-surface border-l border-sageborder shadow-2xl translate-x-full drawer-panel flex flex-col">
+    <div class="p-6 border-b border-sageborder flex items-center justify-between bg-bgsoft/70">
+      <div>
+        <h3 class="font-serif text-2xl text-forest">Your Bag</h3>
+        <p id="drawerItemCount" class="text-[11px] uppercase tracking-[0.14em] text-moss">0 items</p>
+      </div>
+      <button id="closeCartBtn" class="w-9 h-9 rounded-full border border-sageborder bg-surface flex items-center justify-center hover:bg-forest hover:text-surface transition-colors text-lg" aria-label="Close bag">&times;</button>
+    </div>
+
+    <!-- Free Shipping Progress Bar (150,000 RWF threshold) -->
+    <div class="px-6 py-3 bg-bgsoft border-b border-sageborder">
+      <p id="shippingText" class="text-[11px] text-forest font-medium mb-1.5">Add 150,000 RWF more for free Kigali delivery.</p>
+      <div class="w-full h-1.5 bg-sageborder rounded-full overflow-hidden">
+        <div id="shippingProgress" class="h-full bg-terracotta transition-all duration-500" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 border-t border-sageborder bg-bgsoft/60 space-y-4">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (try WELCOME10)" class="flex-1 bg-surface border border-sageborder rounded-full px-4 py-2 text-xs uppercase text-forest focus:outline-none focus:border-emerald" />
+        <button id="applyPromoBtn" type="button" class="px-4 py-2 rounded-full border border-emerald text-emerald text-[11px] uppercase tracking-[0.12em] font-semibold hover:bg-emerald hover:text-surface transition-colors">Apply</button>
+      </div>
+      <p id="promoFeedback" class="hidden text-[11px]"></p>
+
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-moss"><span>Subtotal</span><span id="cartSubtotal">0 RWF</span></div>
+        <div id="discountRow" class="hidden flex justify-between text-terracotta font-medium"><span>Discount (10%)</span><span id="cartDiscount">-0 RWF</span></div>
+        <div class="flex justify-between text-moss"><span>Delivery (Kigali/Rwanda)</span><span id="cartShipping">3,000 RWF</span></div>
+        <div class="flex justify-between text-sm font-bold text-forest pt-2 border-t border-sageborder"><span>Total</span><span id="cartTotal">0 RWF</span></div>
+      </div>
+
+      <button id="proceedCheckoutBtn" class="w-full bg-emerald text-surface py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors disabled:opacity-40 shadow-sm" disabled>
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 3-STEP DEMO CHECKOUT MODAL (RWANDA LOCALIZED) ==================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest/50 backdrop-blur-sm">
+    <div class="bg-surface border border-sageborder rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
+      <button id="closeCheckoutBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-sageborder flex items-center justify-center hover:bg-forest hover:text-surface transition-colors">&times;</button>
+
+      <div class="mb-6">
+        <p class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">JOSTORE Checkout &bull; RWF</p>
+        <h3 class="font-serif text-3xl text-forest">Complete Order</h3>
+        <div class="flex items-center gap-2 mt-4">
+          <div id="stepDot1" class="h-1 flex-1 rounded-full bg-emerald"></div>
+          <div id="stepDot2" class="h-1 flex-1 rounded-full bg-sageborder"></div>
+          <div id="stepDot3" class="h-1 flex-1 rounded-full bg-sageborder"></div>
+        </div>
+      </div>
+
+      <div id="checkoutStep1" class="space-y-3.5">
+        <p class="text-xs uppercase tracking-[0.14em] text-moss font-medium">Step 1 — Delivery Details (Rwanda)</p>
+        <input id="shipName" type="text" placeholder="Full Name" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="Jean Claude Habimana" />
+        <input id="shipPhone" type="tel" placeholder="Phone (+250 78X XXX XXX)" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="+250 788 123 456" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="shipDistrict" class="w-full bg-bgsoft border border-sageborder rounded-xl px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald">
+            <option value="Nyarugenge">Nyarugenge, Kigali</option>
+            <option value="Gasabo">Gasabo, Kigali</option>
+            <option value="Kicukiro">Kicukiro, Kigali</option>
+            <option value="Huye">Huye</option>
+            <option value="Musanze">Musanze</option>
+            <option value="Rubavu">Rubavu</option>
+          </select>
+          <input id="shipSector" type="text" placeholder="Sector / Cell" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="Nyamirambo" />
+        </div>
+        <input id="shipAddress" type="text" placeholder="Street / Landmark (e.g. KG 7 Ave)" class="w-full bg-bgsoft border border-sageborder rounded-xl px-4 py-2.5 text-sm text-forest focus:outline-none focus:border-emerald" value="KN 4 Ave, Near City Tower" />
+        <button id="toStep2Btn" class="w-full bg-emerald text-surface py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors">Continue to Payment</button>
+      </div>
+
+      <div id="checkoutStep2" class="hidden space-y-4">
+        <p class="text-xs uppercase tracking-[0.14em] text-moss font-medium">Step 2 — Payment Method (Demo)</p>
+        <div class="space-y-2.5 text-xs">
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-emerald bg-bgsoft cursor-pointer">
+            <input type="radio" name="payMethod" value="MTN MoMo (Demo)" checked class="accent-emerald" />
+            <div>
+              <p class="font-semibold text-forest">MTN Mobile Money (MoMo)</p>
+              <p class="text-moss">Pay instantly with *182# prompt (demo preview)</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-sageborder bg-surface cursor-pointer">
+            <input type="radio" name="payMethod" value="Airtel Money (Demo)" class="accent-emerald" />
+            <div>
+              <p class="font-semibold text-forest">Airtel Money</p>
+              <p class="text-moss">Fast mobile wallet payment (demo preview)</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-sageborder bg-surface cursor-pointer">
+            <input type="radio" name="payMethod" value="Card (Demo)" class="accent-emerald" />
+            <div>
+              <p class="font-semibold text-forest">Debit / Credit Card</p>
+              <p class="text-moss">Visa or Mastercard ending •••• 4242</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-sageborder bg-surface cursor-pointer">
+            <input type="radio" name="payMethod" value="Cash on Delivery" class="accent-emerald" />
+            <div>
+              <p class="font-semibold text-forest">Cash on Delivery</p>
+              <p class="text-moss">Pay when your rider arrives in Kigali</p>
+            </div>
+          </label>
+        </div>
+        <div class="p-4 rounded-2xl border border-sageborder bg-bgsoft flex justify-between text-sm font-bold text-forest">
+          <span>Order Total</span>
+          <span id="checkoutFinalTotal">0 RWF</span>
+        </div>
+        <div class="flex gap-3">
+          <button id="backToStep1Btn" class="flex-1 border border-sageborder py-3 rounded-full text-xs uppercase tracking-[0.14em] text-forest">Back</button>
+          <button id="placeOrderBtn" class="flex-[2] bg-terracotta text-surface py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors">Place Demo Order</button>
+        </div>
+      </div>
+
+      <div id="checkoutConfirm" class="hidden text-center space-y-4 py-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald/15 text-emerald flex items-center justify-center text-2xl font-bold">✓</div>
+        <h4 class="font-serif text-3xl text-forest">Order Confirmed</h4>
+        <p class="text-sm text-moss">Thank you, <span id="confirmName" class="text-forest font-semibold"></span>. Your JOSTORE order (<span id="confirmPayMethod" class="text-forest font-medium"></span>) is being prepared for <span id="confirmDistrict" class="text-forest font-medium"></span>.</p>
+        <div class="inline-block bg-bgsoft border border-sageborder rounded-full px-5 py-2 text-xs uppercase tracking-[0.16em] font-semibold text-forest">
+          Receipt #<span id="confirmOrderNum">JO-2026-0001</span>
+        </div>
+        <p class="text-xs font-semibold text-emerald">Total Paid: <span id="confirmTotalPaid">0 RWF</span></p>
+        <div class="pt-4">
+          <button id="finishOrderBtn" class="bg-emerald text-surface px-8 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold hover:bg-forest transition-colors">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[1000] bg-forest text-surface px-5 py-2.5 rounded-full text-xs tracking-[0.06em] shadow-xl opacity-0 pointer-events-none transition-all duration-300 border border-sageborder/30"></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'jostore_catalog_v2_rwf';
+    const FREE_DELIVERY_THRESHOLD = 150000;
+    const STANDARD_DELIVERY_FEE = 3000;
+
+    const PRESET_IMAGES = [
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80'
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      // MEN
+      {
+        id: 'jo-m1',
+        name: 'Sage Field Overshirt',
+        category: 'Men',
+        subCategory: 'Outerwear',
+        badge: 'Bestseller',
+        price: 85000,
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80',
+        desc: 'Structured cotton-twill overshirt tailored for Kigali evenings and effortless layering.',
+        colors: [{ name: 'Sage Mist', hex: '#94B09A', filter: 'none' }, { name: 'Forest', hex: '#182D20', filter: 'grayscale(80%) brightness(0.75)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-m2',
+        name: 'Organic Oxford Shirt',
+        category: 'Men',
+        subCategory: 'Shirts & Tops',
+        badge: 'New',
+        price: 42000,
+        image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80',
+        desc: 'Crisp breathable long-sleeve shirt crafted from 100% combed cotton.',
+        colors: [{ name: 'Mint White', hex: '#E4EFE7', filter: 'none' }, { name: 'Slate', hex: '#4C6353', filter: 'grayscale(90%) brightness(0.85)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-m3',
+        name: 'Tailored Chino Trousers',
+        category: 'Men',
+        subCategory: 'Pants & Trousers',
+        badge: '',
+        price: 55000,
+        image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80',
+        desc: 'Slim-tapered everyday chinos with stretch comfort and deep utility pockets.',
+        colors: [{ name: 'Sandstone', hex: '#C7B89E', filter: 'none' }, { name: 'Olive', hex: '#3B4D3E', filter: 'grayscale(70%) brightness(0.8)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-m4',
+        name: 'Terra Trail Sneakers',
+        category: 'Men',
+        subCategory: 'Shoes',
+        badge: 'Limited',
+        price: 95000,
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+        desc: 'Lightweight cushioned sneakers built for all-day city walking and traction.',
+        colors: [{ name: 'Terracotta', hex: '#C86A42', filter: 'none' }, { name: 'Charcoal', hex: '#2A332D', filter: 'grayscale(100%) brightness(0.75)' }],
+        sizes: ['38', '39', '40', '41', '42', '43', '44']
+      },
+      // WOMEN
+      {
+        id: 'jo-w1',
+        name: 'Meadow Midi Dress',
+        category: 'Women',
+        subCategory: 'Dresses & Sets',
+        badge: 'Bestseller',
+        price: 78000,
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
+        desc: 'A-line woven midi dress designed to flow naturally from brunch to evening.',
+        colors: [{ name: 'Terracotta', hex: '#C86A42', filter: 'none' }, { name: 'Forest', hex: '#182D20', filter: 'grayscale(80%) brightness(0.65)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-w2',
+        name: 'Moss Ribbed Knit Top',
+        category: 'Women',
+        subCategory: 'Shirts & Tops',
+        badge: 'New',
+        price: 38000,
+        image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80',
+        desc: 'Soft mid-weight ribbed pullover knit for effortless layering.',
+        colors: [{ name: 'Mint Cream', hex: '#DDE8DF', filter: 'none' }, { name: 'Pine', hex: '#2E5A3E', filter: 'hue-rotate(110deg) brightness(0.85)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-w3',
+        name: 'Linen Wide Trouser',
+        category: 'Women',
+        subCategory: 'Pants & Trousers',
+        badge: '',
+        price: 62000,
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80',
+        desc: 'High-rise fluid linen trousers with crisp drape and breathable comfort.',
+        colors: [{ name: 'Alabaster', hex: '#EDE9E0', filter: 'none' }, { name: 'Slate Moss', hex: '#4C6353', filter: 'grayscale(100%) brightness(0.82)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-w4',
+        name: 'Sage Field Coat',
+        category: 'Women',
+        subCategory: 'Outerwear',
+        badge: 'Limited',
+        price: 115000,
+        image: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=700&q=80',
+        desc: 'Relaxed double-breasted silhouette cut from breathable brushed wool-cotton blend.',
+        colors: [{ name: 'Sage', hex: '#8CA891', filter: 'none' }, { name: 'Clay', hex: '#C86A42', filter: 'sepia(30%) saturate(1.25)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-w5',
+        name: 'Botanical Block Heels',
+        category: 'Women',
+        subCategory: 'Shoes',
+        badge: '',
+        price: 72000,
+        image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80',
+        desc: 'Minimalist cushioned block-heel sandals crafted for all-day elegance.',
+        colors: [{ name: 'Cream', hex: '#EDE7DC', filter: 'none' }, { name: 'Forest', hex: '#182D20', filter: 'grayscale(80%) brightness(0.7)' }],
+        sizes: ['38', '39', '40', '41', '42', '43', '44']
+      },
+      // KIDS
+      {
+        id: 'jo-k1',
+        name: 'Junior Leaf Tee',
+        category: 'Kids',
+        subCategory: 'Shirts & Tops',
+        badge: 'New',
+        price: 22000,
+        image: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80',
+        desc: 'Soft durable cotton tee made for active play and easy washing.',
+        colors: [{ name: 'Sage', hex: '#A3BDA8', filter: 'none' }],
+        sizes: ['4Y', '6Y', '8Y', '10Y', '12Y', '14Y']
+      },
+      {
+        id: 'jo-k2',
+        name: 'Playtime Cargo Joggers',
+        category: 'Kids',
+        subCategory: 'Pants & Trousers',
+        badge: '',
+        price: 28000,
+        image: 'https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?auto=format&fit=crop&w=700&q=80',
+        desc: 'Comfortable stretch-waist joggers with reinforced knees for everyday adventures.',
+        colors: [{ name: 'Olive', hex: '#556B59', filter: 'none' }],
+        sizes: ['4Y', '6Y', '8Y', '10Y', '12Y', '14Y']
+      },
+      {
+        id: 'jo-k3',
+        name: 'Mini Runner Sneakers',
+        category: 'Kids',
+        subCategory: 'Shoes',
+        badge: 'Bestseller',
+        price: 45000,
+        image: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=80',
+        desc: 'Breathable easy-slip sneakers with non-slip rubber soles for growing feet.',
+        colors: [{ name: 'Terracotta', hex: '#C86A42', filter: 'none' }],
+        sizes: ['28', '30', '32', '34', '36']
+      },
+      // UNISEX
+      {
+        id: 'jo-u1',
+        name: 'Canopy Utility Jacket',
+        category: 'Unisex',
+        subCategory: 'Outerwear',
+        badge: 'New',
+        price: 105000,
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80',
+        desc: 'Water-resistant matte shell jacket with clean architectural pockets for anyone.',
+        colors: [{ name: 'Charcoal Moss', hex: '#3B4A40', filter: 'none' }, { name: 'Clay', hex: '#C86A42', filter: 'sepia(35%) saturate(1.35)' }],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'jo-u2',
+        name: 'Canvas Carry Tote',
+        category: 'Unisex',
+        subCategory: 'Accessories',
+        badge: '',
+        price: 25000,
+        image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80',
+        desc: 'Structured organic canvas and leather trim tote sized for laptops and daily essentials.',
+        colors: [{ name: 'Saddle', hex: '#9A6345', filter: 'none' }, { name: 'Olive', hex: '#4A5D4E', filter: 'grayscale(60%) brightness(0.85)' }],
+        sizes: ['One Size']
+      }
+    ];
+
+    function loadProducts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) { console.warn(e); }
+      return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+
+    function saveProducts() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products)); }
+      catch (e) { console.warn(e); }
+    }
+
+    const state = {
+      products: loadProducts(),
+      mainCategory: 'All',
+      subCategory: 'All Types',
+      search: '',
+      sort: 'featured',
+      wishlist: new Set(),
+      cart: [],
+      promoApplied: false,
+      activeQuickView: null,
+      selectedQvSize: null,
+      selectedQvColor: null,
+      qvQty: 1,
+      uploadedImageDataUrl: '',
+      look: { top: null, bottom: null, extra: null }
+    };
+
+    function fmtRWF(amount) {
+      const num = Number(amount) || 0;
+      return `${Math.round(num).toLocaleString('en-US')} RWF`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function initLookSelection() {
+      state.look.top = state.products.find(p => p.subCategory === 'Shirts & Tops') || state.products[0] || null;
+      state.look.bottom = state.products.find(p => p.subCategory === 'Pants & Trousers' || p.subCategory === 'Dresses & Sets') || state.products[1] || state.products[0] || null;
+      state.look.extra = state.products.find(p => p.subCategory === 'Outerwear' || p.subCategory === 'Shoes' || p.subCategory === 'Accessories') || state.products[2] || state.products[0] || null;
+    }
+
+    function updateFilterButtonStyles() {
+      document.querySelectorAll('.main-cat-btn').forEach(btn => {
+        const active = btn.dataset.mainCat === state.mainCategory;
+        btn.className = active
+          ? 'main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] bg-emerald text-surface font-semibold transition-all whitespace-nowrap'
+          : 'main-cat-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-moss hover:text-forest hover:bg-bgsoft transition-all whitespace-nowrap';
+      });
+
+      document.querySelectorAll('.sub-cat-btn').forEach(btn => {
+        const active = btn.dataset.subCat === state.subCategory;
+        btn.className = active
+          ? 'sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium bg-forest text-surface transition-all whitespace-nowrap'
+          : 'sub-cat-btn px-3.5 py-1 rounded-full text-[11px] font-medium border border-sageborder bg-bgsoft/40 text-moss hover:text-forest hover:border-emerald transition-all whitespace-nowrap';
+      });
+    }
+
+    document.querySelectorAll('.main-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mainCategory = btn.dataset.mainCat;
+        updateFilterButtonStyles();
+        renderProducts();
+      });
+    });
+
+    document.querySelectorAll('.sub-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.subCategory = btn.dataset.subCat;
+        updateFilterButtonStyles();
+        renderProducts();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+
+    function triggerFlyToBag(sourceEl, imgSrc) {
+      const target = document.getElementById('openCartBtn');
+      if (!target) return;
+      const startRect = sourceEl
+        ? sourceEl.getBoundingClientRect()
+        : { left: window.innerWidth / 2 - 40, top: window.innerHeight / 2 - 40, width: 80, height: 100 };
+      const endRect = target.getBoundingClientRect();
+
+      const flyImg = document.createElement('img');
+      flyImg.src = imgSrc;
+      flyImg.className = 'flying-item';
+      flyImg.style.left = `${startRect.left}px`;
+      flyImg.style.top = `${startRect.top}px`;
+      flyImg.style.width = `${Math.min(startRect.width || 90, 120)}px`;
+      flyImg.style.height = `${Math.min(startRect.height || 120, 150)}px`;
+      document.body.appendChild(flyImg);
+
+      const dx = endRect.left + endRect.width / 2 - (startRect.left + (startRect.width || 90) / 2);
+      const dy = endRect.top + endRect.height / 2 - (startRect.top + (startRect.height || 120) / 2);
+
+      const anim = flyImg.animate(
+        [
+          { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 90}px) scale(0.55) rotate(-8deg)`, opacity: 0.9, offset: 0.55 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.15) rotate(6deg)`, opacity: 0.2 }
+        ],
+        { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+
+      anim.onfinish = () => {
+        flyImg.remove();
+        target.classList.remove('bag-bounce');
+        void target.offsetWidth;
+        target.classList.add('bag-bounce');
+      };
+    }
+
+    function toggleWishlist(id) {
+      if (state.wishlist.has(id)) state.wishlist.delete(id);
+      else state.wishlist.add(id);
+      const badge = document.getElementById('wishlistBadge');
+      badge.textContent = state.wishlist.size;
+      badge.classList.toggle('hidden', state.wishlist.size === 0);
+      renderProducts();
+    }
+
+    // ==================== RENDER CLEAN PREVIEW-FIRST PRODUCT GRID ====================
+    function renderProducts(highlightId = null) {
+      const grid = document.getElementById('productGrid');
+      const q = state.search.trim().toLowerCase();
+
+      let list = state.products.filter(p => {
+        const matchMain = state.mainCategory === 'All' || p.category === state.mainCategory;
+        const matchSub = state.subCategory === 'All Types' || p.subCategory === state.subCategory;
+        const matchSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.subCategory && p.subCategory.toLowerCase().includes(q));
+        return matchMain && matchSub && matchSearch;
+      });
+
+      if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
+      if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
+
+      document.getElementById('productCount').textContent = `${list.length} ${list.length === 1 ? 'Piece' : 'Pieces'}`;
+      document.getElementById('invCount').textContent = state.products.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center space-y-4">
+            <p class="font-serif text-3xl italic text-forest">No garments match this combination.</p>
+            <p class="text-xs text-moss">Try selecting a different category or clearing your search.</p>
+            <button onclick="resetAllFilters()" class="bg-emerald text-surface px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold hover:bg-forest transition-colors">Reset Filters</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const wished = state.wishlist.has(p.id);
+        const isNewHighlight = p.id === highlightId ? 'ring-2 ring-terracotta fade-in' : '';
+
+        return `
+          <article
+            onclick="openQuickView('${p.id}')"
+            class="product-card group flex flex-col bg-surface border border-sageborder rounded-3xl p-3 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer ${isNewHighlight}"
+          >
+            <!-- Image Container -->
+            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-surfalt/40 mb-3.5">
+              <img
+                id="img-${p.id}"
+                src="${p.image}"
+                onerror="this.src='https://placehold.co/700x900/A8CFAF/102418?text=${encodeURIComponent(p.name)}'"
+                alt="${p.name}"
+                class="card-img w-full h-full object-cover"
+              />
+              ${p.badge ? `<span class="absolute top-3 left-3 bg-terracotta text-surface px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-semibold shadow-sm">${p.badge}</span>` : ''}
+              <button
+                onclick="event.stopPropagation(); toggleWishlist('${p.id}')"
+                aria-label="Toggle wishlist"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/95 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform shadow-sm ${wished ? 'text-terracotta' : 'text-forest'}"
+              >
+                <svg class="w-4 h-4" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                </svg>
+              </button>
+              <span class="absolute bottom-3 left-3 bg-surface/95 backdrop-blur-sm text-forest px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.1em] font-medium border border-sageborder">
+                ${p.category} &bull; ${p.subCategory}
+              </span>
+              <div class="quick-sizes absolute bottom-3 right-3 bg-emerald text-surface px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.12em] font-semibold shadow-md">
+                Preview Item
+              </div>
+            </div>
+
+            <!-- Clean Editorial Info -->
+            <div class="flex items-start justify-between gap-2 px-1.5 pb-1">
+              <div class="min-w-0">
+                <h3 class="font-semibold text-sm text-forest group-hover:text-terracotta transition-colors truncate">${p.name}</h3>
+                <div class="flex items-center gap-1.5 mt-1.5">
+                  ${p.colors.map((c, idx) => `
+                    <span
+                      title="${c.name}"
+                      class="w-3 h-3 rounded-full border ${idx === 0 ? 'border-forest' : 'border-sageborder'}"
+                      style="background-color: ${c.hex};"
+                    ></span>
+                  `).join('')}
+                  <span class="text-[10px] text-moss ml-1">${p.sizes.length} ${p.sizes.length === 1 ? 'size' : 'sizes'}</span>
+                </div>
+              </div>
+              <span class="text-sm font-bold text-emerald whitespace-nowrap">${fmtRWF(p.price)}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectCardSize(productId, size) {
+      state.selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    function handleCardAddToBag(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      const isOneSize = p.sizes.length === 1 && p.sizes[0] === 'One Size';
+      const chosenSize = isOneSize ? 'One Size' : state.selectedSizes[productId];
+
+      if (!chosenSize) {
+        const wrap = document.getElementById(`size-wrap-${productId}`);
+        const hint = document.getElementById(`size-hint-${productId}`);
+        if (hint) {
+          hint.textContent = 'Please choose your size first';
+          hint.classList.remove('hidden', 'text-emerald');
+          hint.classList.add('text-terracotta', 'font-semibold');
+        }
+        if (wrap) {
+          wrap.classList.remove('size-shake');
+          void wrap.offsetWidth;
+          wrap.classList.add('size-shake');
+        }
+        showToast('Please select a size first');
+        return;
+      }
+
+      addToCart(p.id, chosenSize, p.colors[0].name, document.getElementById(`img-${p.id}`));
+    }
+
+    function resetAllFilters() {
+      state.mainCategory = 'All';
+      state.subCategory = 'All Types';
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      updateFilterButtonStyles();
+      renderProducts();
+    }
+
+    // ==================== HIDDEN OWNER STUDIO ACCESS ====================
+    const OWNER_PASSCODE = 'jostore2026'; // Default demo passcode
+    let secretClickCount = 0;
+    let secretClickTimer = null;
+
+    function openOwnerPasscodeModal() {
+      document.getElementById('ownerPasscodeInput').value = '';
+      document.getElementById('passcodeError').classList.add('hidden');
+      document.getElementById('ownerPasscodeModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('ownerPasscodeInput').focus(), 50);
+    }
+
+    // Secret trigger 1: Click "© 2026 JOSTORE" in footer 5 times rapidly
+    document.getElementById('secretOwnerTrigger').addEventListener('click', () => {
+      secretClickCount += 1;
+      clearTimeout(secretClickTimer);
+      secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 1800);
+      if (secretClickCount >= 5) {
+        secretClickCount = 0;
+        openOwnerPasscodeModal();
+      }
+    });
+
+    // Secret trigger 2: Keyboard shortcut Ctrl+Shift+O / Cmd+Shift+O
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        openOwnerPasscodeModal();
+      }
+    });
+
+    document.getElementById('closePasscodeBtn').onclick = () => {
+      document.getElementById('ownerPasscodeModal').classList.add('hidden');
+    };
+
+    document.getElementById('ownerPasscodeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('ownerPasscodeInput').value.trim();
+      if (val === OWNER_PASSCODE) {
+        document.getElementById('ownerPasscodeModal').classList.add('hidden');
+        openOwnerStudio('add');
+      } else {
+        document.getElementById('passcodeError').classList.remove('hidden');
+      }
+    });
+
+    function openOwnerStudio(tab = 'add') {
+      switchOwnerTab(tab);
+      renderInventoryList();
+      document.getElementById('ownerOverlay').classList.remove('hidden');
+      document.getElementById('ownerDrawer').classList.remove('translate-x-full');
+    }
+    function closeOwnerStudio() {
+      document.getElementById('ownerOverlay').classList.add('hidden');
+      document.getElementById('ownerDrawer').classList.add('translate-x-full');
+    }
+    document.getElementById('closeOwnerBtn').onclick = closeOwnerStudio;
+    document.getElementById('ownerOverlay').onclick = closeOwnerStudio;
+
+    function switchOwnerTab(tab) {
+      const isAdd = tab === 'add';
+      document.getElementById('ownerAddPanel').classList.toggle('hidden', !isAdd);
+      document.getElementById('ownerManagePanel').classList.toggle('hidden', isAdd);
+      document.getElementById('tabAddBtn').className = `px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium transition-all ${isAdd ? 'bg-emerald text-surface' : 'text-moss hover:bg-bgsoft'}`;
+      document.getElementById('tabManageBtn').className = `px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium transition-all ${!isAdd ? 'bg-emerald text-surface' : 'text-moss hover:bg-bgsoft'}`;
+    }
+
+    // Preset image buttons inside Owner Studio
+    function renderPresetImages() {
+      document.getElementById('presetImages').innerHTML = PRESET_IMAGES.map(url => `
+        <button type="button" onclick="selectPresetImage('${url}')" class="shrink-0 w-12 h-14 rounded-lg overflow-hidden border border-sageborder hover:border-emerald transition-all">
+          <img src="${url}" alt="Preset" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+    renderPresetImages();
+
+    function selectPresetImage(url) {
+      state.uploadedImageDataUrl = '';
+      document.getElementById('newItemImageUrl').value = url;
+      showImagePreview(url);
+    }
+
+    function showImagePreview(src) {
+      document.getElementById('imagePreviewImg').src = src;
+      document.getElementById('imagePreviewWrap').classList.remove('hidden');
+    }
+
+    document.getElementById('newItemImageUrl').addEventListener('input', (e) => {
+      if (e.target.value.trim()) {
+        state.uploadedImageDataUrl = '';
+        showImagePreview(e.target.value.trim());
+      }
+    });
+
+    document.getElementById('newItemImageFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.uploadedImageDataUrl = ev.target.result;
+        document.getElementById('newItemImageUrl').value = '';
+        showImagePreview(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Show custom sizes input when selected
+    document.getElementById('newItemSizePreset').addEventListener('change', (e) => {
+      document.getElementById('newItemCustomSizes').classList.toggle('hidden', e.target.value !== 'custom');
+    });
+
+    // Submit New Item
+    document.getElementById('addProductForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newItemName').value.trim();
+      const category = document.getElementById('newItemCat').value;
+      const subCategory = document.getElementById('newItemSubCat').value;
+      const price = parseFloat(document.getElementById('newItemPrice').value);
+      const badge = document.getElementById('newItemBadge').value;
+      const colorName = document.getElementById('newItemColorName').value.trim() || 'Natural';
+      const colorHex = document.getElementById('newItemColorHex').value;
+      const desc = document.getElementById('newItemDesc').value.trim() || 'Freshly added piece from the JOSTORE studio.';
+
+      const presetVal = document.getElementById('newItemSizePreset').value;
+      let sizes = ['M'];
+      if (presetVal === 'custom') {
+        const customRaw = document.getElementById('newItemCustomSizes').value.trim();
+        sizes = customRaw ? customRaw.split(',').map(s => s.trim()).filter(Boolean) : ['One Size'];
+      } else {
+        sizes = presetVal.split(',').map(s => s.trim());
+      }
+
+      const image = state.uploadedImageDataUrl || document.getElementById('newItemImageUrl').value.trim() || PRESET_IMAGES[0];
+
+      const newProduct = {
+        id: 'jo-' + Date.now(),
+        name,
+        category,
+        subCategory,
+        badge,
+        price,
+        image,
+        desc,
+        colors: [{ name: colorName, hex: colorHex, filter: 'none' }],
+        sizes
+      };
+
+      state.products.unshift(newProduct);
+      saveProducts();
+      resetAllFilters();
+      renderProducts(newProduct.id);
+      renderLookbook();
+      renderInventoryList();
+
+      e.target.reset();
+      state.uploadedImageDataUrl = '';
+      document.getElementById('newItemCustomSizes').classList.add('hidden');
+      document.getElementById('imagePreviewWrap').classList.add('hidden');
+      closeOwnerStudio();
+      showToast(`"${name}" published to JOSTORE (${fmtRWF(price)})!`);
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function renderInventoryList() {
+      const container = document.getElementById('inventoryList');
+      if (!container) return;
+      container.innerHTML = state.products.map(p => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-bgsoft border border-sageborder">
+          <img src="${p.image}" alt="${p.name}" class="w-12 h-14 rounded-xl object-cover shrink-0 border border-sageborder" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-forest truncate">${p.name}</p>
+            <p class="text-[10px] text-moss">${p.category} &bull; ${p.subCategory} &bull; <strong class="text-forest">${fmtRWF(p.price)}</strong></p>
+          </div>
+          <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-full border border-terracotta/40 text-terracotta text-[10px] uppercase tracking-[0.12em] font-semibold hover:bg-terracotta hover:text-surface transition-colors">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveProducts();
+      initLookSelection();
+      renderProducts();
+      renderLookbook();
+      renderInventoryList();
+      showToast('Item removed from JOSTORE catalog.');
+    }
+
+    // ==================== ITEM PREVIEW MODAL (PREVIEW-FIRST FLOW) ====================
+    function openQuickView(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      state.activeQuickView = p;
+      const isOneSize = p.sizes.length === 1 && p.sizes[0] === 'One Size';
+      state.selectedQvSize = isOneSize ? 'One Size' : null;
+      state.selectedQvColor = p.colors[0];
+      state.qvQty = 1;
+
+      document.getElementById('qvQtyVal').textContent = '1';
+      document.getElementById('qvImage').src = p.image;
+      document.getElementById('qvImage').style.filter = p.colors[0].filter || 'none';
+      const badgeEl = document.getElementById('qvBadge');
+      badgeEl.textContent = p.badge || '';
+      badgeEl.classList.toggle('hidden', !p.badge);
+      document.getElementById('qvCategory').textContent = `${p.category} • ${p.subCategory}`;
+      document.getElementById('qvTitle').textContent = p.name;
+      document.getElementById('qvPrice').textContent = fmtRWF(p.price);
+      document.getElementById('qvDesc').textContent = p.desc;
+      document.getElementById('qvColorName').textContent = p.colors[0].name;
+      document.getElementById('qvSizeHint').classList.add('hidden');
+
+      document.getElementById('qvColors').innerHTML = p.colors.map((c, idx) => `
+        <button onclick="selectQvColor('${c.name}', '${c.filter || 'none'}', this)" title="${c.name}" class="w-7 h-7 rounded-full border transition-all ${idx === 0 ? 'border-forest ring-2 ring-emerald/40 ring-offset-2' : 'border-sageborder'}" style="background:${c.hex}"></button>
+      `).join('');
+
+      document.getElementById('qvSizes').innerHTML = p.sizes.map(s => `
+        <button onclick="selectQvSize('${s}', this)" class="px-4 py-2 rounded-full text-xs border font-semibold ${state.selectedQvSize === s ? 'bg-emerald text-surface border-emerald' : 'border-sageborder bg-bgsoft/40 text-forest hover:border-emerald'} transition-colors">${s}</button>
+      `).join('');
+
+      document.getElementById('qvAddToBagBtn').textContent = state.selectedQvSize
+        ? `Add to Bag — Size ${state.selectedQvSize}`
+        : 'Select Size & Add to Bag';
+      document.getElementById('sizeGuideBox').classList.add('hidden');
+      document.getElementById('quickViewModal').classList.remove('hidden');
+    }
+
+    function selectQvColor(name, filterCss, btn) {
+      state.selectedQvColor = { name, filter: filterCss };
+      document.getElementById('qvColorName').textContent = name;
+      document.getElementById('qvImage').style.filter = filterCss;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.className = 'w-7 h-7 rounded-full border border-sageborder transition-all');
+      btn.className = 'w-7 h-7 rounded-full border border-forest ring-2 ring-emerald/40 ring-offset-2 transition-all';
+    }
+
+    function selectQvSize(size, btn) {
+      state.selectedQvSize = size;
+      document.getElementById('qvSizeHint').classList.add('hidden');
+      btn.parentElement.querySelectorAll('button').forEach(b => b.className = 'px-4 py-2 rounded-full text-xs border font-semibold border-sageborder bg-bgsoft/40 text-forest hover:border-emerald transition-colors');
+      btn.className = 'px-4 py-2 rounded-full text-xs border font-semibold bg-emerald text-surface border-emerald transition-colors';
+      document.getElementById('qvAddToBagBtn').textContent = `Add to Bag — Size ${size}`;
+    }
+
+    document.getElementById('qvQtyMinus').onclick = () => {
+      state.qvQty = Math.max(1, state.qvQty - 1);
+      document.getElementById('qvQtyVal').textContent = state.qvQty;
+    };
+    document.getElementById('qvQtyPlus').onclick = () => {
+      state.qvQty = Math.min(20, state.qvQty + 1);
+      document.getElementById('qvQtyVal').textContent = state.qvQty;
+    };
+
+    document.getElementById('closeQuickViewBtn').onclick = () => document.getElementById('quickViewModal').classList.add('hidden');
+    document.getElementById('toggleSizeGuideBtn').onclick = () => document.getElementById('sizeGuideBox').classList.toggle('hidden');
+    document.getElementById('qvAddToBagBtn').onclick = () => {
+      if (!state.activeQuickView) return;
+      if (!state.selectedQvSize) {
+        const wrap = document.getElementById('qvSizeWrap');
+        const hint = document.getElementById('qvSizeHint');
+        hint.classList.remove('hidden');
+        wrap.classList.remove('size-shake');
+        void wrap.offsetWidth;
+        wrap.classList.add('size-shake');
+        showToast('Please select a size first');
+        return;
+      }
+      const qvImg = document.getElementById('qvImage');
+      addToCart(state.activeQuickView.id, state.selectedQvSize, state.selectedQvColor.name, qvImg, false, state.qvQty);
+      document.getElementById('quickViewModal').classList.add('hidden');
+    };
+
+    // ==================== LOOKBOOK BUILDER ====================
+    function renderLookbook() {
+      const tops = state.products.filter(p => p.subCategory === 'Shirts & Tops').slice(0, 3);
+      const bottoms = state.products.filter(p => p.subCategory === 'Pants & Trousers' || p.subCategory === 'Dresses & Sets').slice(0, 3);
+      const extras = state.products.filter(p => p.subCategory === 'Outerwear' || p.subCategory === 'Shoes' || p.subCategory === 'Accessories').slice(0, 3);
+
+      const fallback = state.products.slice(0, 3);
+      const makeCards = (items, slot) => (items.length ? items : fallback).map(item => {
+        const active = state.look[slot] && state.look[slot].id === item.id;
+        return `
+          <button onclick="selectLookItem('${slot}', '${item.id}')" class="text-left p-2.5 rounded-2xl border ${active ? 'border-emerald bg-bgsoft shadow-sm' : 'border-sageborder bg-surface hover:border-emerald/50'} transition-all flex items-center gap-3">
+            <img src="${item.image}" alt="${item.name}" class="w-11 h-14 rounded-xl object-cover shrink-0 border border-sageborder" />
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-forest truncate">${item.name}</p>
+              <p class="text-[11px] text-moss">${fmtRWF(item.price)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('lookTops').innerHTML = makeCards(tops, 'top');
+      document.getElementById('lookBottoms').innerHTML = makeCards(bottoms, 'bottom');
+      document.getElementById('lookExtras').innerHTML = makeCards(extras, 'extra');
+
+      const chosen = [state.look.top, state.look.bottom, state.look.extra].filter(Boolean);
+      document.getElementById('selectedLookSummary').innerHTML = chosen.map(item => `
+        <div class="flex items-center gap-3">
+          <img src="${item.image}" alt="${item.name}" class="w-11 h-14 rounded-xl object-cover border border-sageborder" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-forest truncate">${item.name}</p>
+            <p class="text-[10px] uppercase tracking-[0.12em] text-moss">${item.category} &bull; ${item.subCategory}</p>
+          </div>
+          <span class="text-xs font-semibold text-forest whitespace-nowrap">${fmtRWF(item.price)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('lookTotalPrice').textContent = fmtRWF(chosen.reduce((s, x) => s + x.price, 0));
+    }
+
+    function selectLookItem(slot, id) {
+      const p = state.products.find(x => x.id === id);
+      if (p) { state.look[slot] = p; renderLookbook(); }
+    }
+
+    document.getElementById('addFullLookBtn').onclick = () => {
+      const chosen = [state.look.top, state.look.bottom, state.look.extra].filter(Boolean);
+      const cardEl = document.getElementById('lookbookSummaryCard');
+      chosen.forEach((p, idx) => {
+        setTimeout(() => {
+          addToCart(p.id, p.sizes[0], p.colors[0].name, cardEl, true);
+        }, idx * 140);
+      });
+      showToast('Full look flying to your bag!');
+    };
+
+    // ==================== CART & DRAWER ====================
+    function addToCart(id, size, color, sourceEl = null, silent = false, qty = 1) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const existing = state.cart.find(i => i.id === id && i.size === size && i.color === color);
+      if (existing) existing.qty += qty;
+      else state.cart.push({
+        id: p.id, name: p.name, category: p.category, subCategory: p.subCategory,
+        price: p.price, image: p.image, size, color, qty
+      });
+      renderCart();
+      triggerFlyToBag(sourceEl || document.getElementById(`img-${id}`), p.image);
+      if (!silent) showToast(`Added ${qty}× ${p.name} (Size ${size}) to bag`);
+    }
+
+    function updateCartQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function calcTotals() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = state.promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : STANDARD_DELIVERY_FEE);
+      const total = subtotal - discount + shipping;
+      return { subtotal, discount, shipping, total };
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('drawerItemCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="py-16 text-center space-y-2"><p class="font-serif text-2xl italic text-moss">Your bag is empty</p><p class="text-xs text-moss">Add your favorite JOSTORE pieces to begin.</p></div>`;
+      } else {
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="flex gap-3.5 pb-4 border-b border-sageborder">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover bg-bgsoft border border-sageborder shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-forest leading-tight">${item.name}</p>
+                  <p class="text-[10px] text-moss mt-0.5">
+                    <span class="font-semibold text-emerald">Size ${item.size}</span> &bull; ${item.color}
+                  </p>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-bgsoft border border-sageborder text-[9px] uppercase tracking-[0.08em] text-moss">${item.category} / ${item.subCategory}</span>
+                </div>
+                <button onclick="removeCartItem(${idx})" class="text-sm text-moss hover:text-terracotta">&times;</button>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <div class="inline-flex items-center border border-sageborder bg-bgsoft rounded-full px-2.5 py-0.5 gap-3 text-xs text-forest">
+                  <button onclick="updateCartQty(${idx}, -1)" class="hover:text-terracotta font-bold">−</button>
+                  <span>${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="hover:text-terracotta font-bold">+</button>
+                </div>
+                <span class="text-xs font-bold text-forest whitespace-nowrap">${fmtRWF(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, discount, shipping, total } = calcTotals();
+      const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+      document.getElementById('shippingText').textContent = remaining === 0 && subtotal > 0
+        ? 'Free Kigali delivery unlocked!'
+        : `Add ${fmtRWF(remaining)} more for free Kigali delivery.`;
+      document.getElementById('shippingProgress').style.width = `${Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100)}%`;
+
+      document.getElementById('cartSubtotal').textContent = fmtRWF(subtotal);
+      document.getElementById('cartDiscount').textContent = `-${fmtRWF(discount)}`;
+      document.getElementById('discountRow').classList.toggle('hidden', !state.promoApplied);
+      document.getElementById('cartShipping').textContent = subtotal === 0 ? '0 RWF' : (shipping === 0 ? 'Free' : fmtRWF(shipping));
+      document.getElementById('cartTotal').textContent = fmtRWF(total);
+      document.getElementById('checkoutFinalTotal').textContent = fmtRWF(total);
+      document.getElementById('proceedCheckoutBtn').disabled = state.cart.length === 0;
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+    document.getElementById('openCartBtn').onclick = openCart;
+    document.getElementById('closeCartBtn').onclick = closeCart;
+    document.getElementById('cartOverlay').onclick = closeCart;
+
+    document.getElementById('applyPromoBtn').onclick = () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const fb = document.getElementById('promoFeedback');
+      fb.classList.remove('hidden');
+      if (code === 'WELCOME10') {
+        state.promoApplied = true;
+        fb.textContent = 'WELCOME10 applied — 10% off your order.';
+        fb.className = 'text-[11px] text-emerald font-semibold';
+      } else {
+        state.promoApplied = false;
+        fb.textContent = 'Invalid code. Try WELCOME10.';
+        fb.className = 'text-[11px] text-terracotta';
+      }
+      renderCart();
+    };
+
+    // ==================== CHECKOUT MODAL ====================
+    const showStep = (step) => {
+      ['checkoutStep1', 'checkoutStep2', 'checkoutConfirm'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(step).classList.remove('hidden');
+      document.getElementById('stepDot1').className = 'h-1 flex-1 rounded-full bg-emerald';
+      document.getElementById('stepDot2').className = `h-1 flex-1 rounded-full ${['checkoutStep2','checkoutConfirm'].includes(step) ? 'bg-emerald' : 'bg-sageborder'}`;
+      document.getElementById('stepDot3').className = `h-1 flex-1 rounded-full ${step === 'checkoutConfirm' ? 'bg-emerald' : 'bg-sageborder'}`;
+    };
+
+    document.getElementById('proceedCheckoutBtn').onclick = () => { closeCart(); showStep('checkoutStep1'); document.getElementById('checkoutModal').classList.remove('hidden'); };
+    document.getElementById('closeCheckoutBtn').onclick = () => document.getElementById('checkoutModal').classList.add('hidden');
+    document.getElementById('toStep2Btn').onclick = () => showStep('checkoutStep2');
+    document.getElementById('backToStep1Btn').onclick = () => showStep('checkoutStep1');
+    document.getElementById('placeOrderBtn').onclick = () => {
+      const { total } = calcTotals();
+      const payEl = document.querySelector('input[name="payMethod"]:checked');
+      document.getElementById('confirmName').textContent = document.getElementById('shipName').value.trim() || 'Guest';
+      document.getElementById('confirmPayMethod').textContent = payEl ? payEl.value : 'Demo Payment';
+      document.getElementById('confirmDistrict').textContent = document.getElementById('shipDistrict').value;
+      document.getElementById('confirmTotalPaid').textContent = fmtRWF(total);
+      document.getElementById('confirmOrderNum').textContent = `JO-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      state.cart = [];
+      state.promoApplied = false;
+      renderCart();
+      showStep('checkoutConfirm');
+    };
+    document.getElementById('finishOrderBtn').onclick = () => document.getElementById('checkoutModal').classList.add('hidden');
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('newsletterMsg');
+      msg.textContent = `Welcome to JOSTORE! Updates will arrive at ${document.getElementById('newsletterEmail').value}.`;
+      msg.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Initialize
+    initLookSelection();
+    renderProducts();
+    renderLookbook();
+    renderCart();
+  </script>
+</body>
+</html>
